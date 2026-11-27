@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Spreadsheets — 60 MCQ Quiz</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #8b2267;
+      --primary-dark: #6d1950;
+      --primary-light: #fdf2f8;
+      --accent: #0d9488;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #a83279);
+      color: #fff;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      font-size: 0.88rem;
+      opacity: 0.9;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    select {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: #0f766e;
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: var(--wrong);
+      border-color: #fecdd3;
+    }
+
+    .btn-danger:hover {
+      background: #ffe4e6;
+    }
+
+    /* View Mode Toggle */
+    .mode-switch {
+      display: flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .mode-switch button {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .mode-switch button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Question Cards */
+    .quiz-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .swap-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-mini:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9em;
+      color: #be185d;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 700px) {
+      .options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-weight: 500;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong);
+      color: #fff;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: var(--correct-bg);
+      color: #14532d;
+      border-left: 4px solid var(--correct);
+    }
+
+    .feedback.wrong {
+      background: var(--wrong-bg);
+      color: #7f1d1d;
+      border-left: 4px solid var(--wrong);
+    }
+
+    /* Single Card Navigation */
+    .single-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      background: var(--surface);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Results Banner */
+    .results-banner {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .results-banner.show {
+      display: flex;
+    }
+
+    .score-big {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>Advanced Spreadsheets — 60 MCQ Practice</h1>
+        <p>Drop-down lists, VLOOKUP, Check boxes, Macros, Logical Operators &amp; REPT</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill" id="stat-answered">Answered: 0 / 60</div>
+        <div class="stat-pill" id="stat-score">Score: 0</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="control-group">
+        <select id="section-filter" title="Filter by Topic">
+          <option value="ALL">All Sections (60 Questions)</option>
+          <option value="1">1. Drop-down lists, VLOOKUP &amp; Sorting (15)</option>
+          <option value="2">2. Check boxes (11)</option>
+          <option value="3">3. Macros &amp; VBA (15)</option>
+          <option value="4">4. Logical Operators &amp; REPT (12)</option>
+          <option value="5">5 &amp; 6. Self-Marking Quiz Project (7)</option>
+        </select>
+
+        <div class="mode-switch">
+          <button id="mode-list" class="active" onclick="setViewMode('list')">List View</button>
+          <button id="mode-single" onclick="setViewMode('single')">Card View</button>
+        </div>
+
+        <div class="mode-switch">
+          <button id="eval-instant" class="active" onclick="setEvalMode('instant')">Instant Check</button>
+          <button id="eval-exam" onclick="setEvalMode('exam')">Exam Mode</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <button class="btn btn-primary" onclick="swapAllQuestions()" title="Shuffle the order of all questions">
+          ⇄ Swap Questions
+        </button>
+        <button class="btn btn-accent" onclick="swapAllOptions()" title="Shuffle A/B/C/D options inside every question">
+          🔀 Swap Options
+        </button>
+        <button class="btn" onclick="swapBoth()" title="Shuffle both questions and options">
+          🎲 Swap Both
+        </button>
+        <button class="btn" id="btn-submit-exam" style="display:none; background:#16a34a; color:#fff;" onclick="submitExam()">
+          ✔ Submit Exam
+        </button>
+        <button class="btn btn-danger" onclick="resetQuiz()">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Banner -->
+    <div class="results-banner" id="results-banner">
+      <div>
+        <div class="score-big" id="final-score-text">Your Score: 0 / 60 (0%)</div>
+        <div style="color: var(--muted); font-size: 0.9rem;" id="final-feedback-text"></div>
+      </div>
+      <button class="btn btn-primary" onclick="resetQuiz()">Try Again</button>
+    </div>
+
+    <!-- Quiz Container -->
+    <div class="quiz-grid" id="quiz-container"></div>
+
+    <!-- Single Card Navigation -->
+    <div class="single-nav" id="single-nav" style="display: none;">
+      <button class="btn" id="prev-btn" onclick="navigateSingle(-1)">← Previous</button>
+      <span id="single-counter" style="font-weight: 700;">Question 1 of 60</span>
+      <button class="btn btn-primary" id="next-btn" onclick="navigateSingle(1)">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [
+      // Section 1: Drop-down lists, VLOOKUP and sorting data (1-15)
+      { id: 1, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "What is the primary purpose of a drop-down list in a spreadsheet?", opts: ["To limit the values that can be entered into a cell to keep data consistent and accurate", "To automatically sort data alphabetically", "To record mouse clicks and keystrokes", "To format numbers as currency"], ans: 0 },
+      { id: 2, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "Where is it best practice to store the source words used for a drop-down list?", opts: ["In a column in an area of the spreadsheet not normally seen, typed alphabetically", "In a completely separate workbook", "Inside the formula bar directly", "In the header row of the main table"], ans: 0 },
+      { id: 3, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "Which ribbon tab and tool are used to create a drop-down list in a spreadsheet?", opts: ["Data > Data Validation", "Home > Conditional Formatting", "Insert > Form Control", "Developer > Record Macro"], ans: 0 },
+      { id: 4, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "When setting up a drop-down list using Data Validation, which option must you select under 'Allow'?", opts: ["List", "Whole Number", "Custom", "Text Length"], ans: 0 },
+      { id: 5, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "What does the VLOOKUP function do?", opts: ["Searches for a value in a table of data and returns a value in an adjacent cell", "Counts how many times a specific word appears in a range", "Repeats a text string a specified number of times", "Checks if two conditions are both true"], ans: 0 },
+      { id: 6, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "What is the correct syntax structure for the VLOOKUP function?", opts: ["=VLOOKUP(lookup value, range, column number)", "=VLOOKUP(range, lookup value, column number)", "=VLOOKUP(column number, lookup value, range)", "=VLOOKUP(lookup value, column number, range)"], ans: 0 },
+      { id: 7, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "In the formula <code>=VLOOKUP(B2, F2:G6, 2)</code>, what does <code>B2</code> represent?", opts: ["The lookup value that you wish to search for", "The range of cells containing the lookup table", "The column number containing the value to be returned", "The number of times to repeat the search"], ans: 0 },
+      { id: 8, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "In the formula <code>=VLOOKUP(B2, F2:G6, 2)</code>, what does the <code>2</code> represent?", opts: ["The column number of the range that contains the value to be returned", "The row number where the search begins", "The number of decimal places for the returned value", "The second sheet in the workbook"], ans: 0 },
+      { id: 9, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "Why should the range of cells in a VLOOKUP function use absolute cell references (e.g., <code>$F$2:$G$6</code>)?", opts: ["So the range does not shift if the function is replicated/copied to other cells", "So the table automatically sorts itself", "Because VLOOKUP will not work without dollar signs", "To convert the returned result into currency"], ans: 0 },
+      { id: 10, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "Based on the grade table (0=U, 50=D, 60=C, 75=B, 85=A), what grade does <code>=VLOOKUP(68, F2:G6, 2)</code> return?", opts: ["C", "U", "D", "B"], ans: 0 },
+      { id: 11, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "How must data in the first column of a VLOOKUP table be ordered?", opts: ["In alphabetical (A–Z) or numerical (0–100) ascending order", "In descending order (Z–A or 100–0)", "In random order", "By font color"], ans: 0 },
+      { id: 12, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "Which tab contains the 'Sort' facility in a spreadsheet?", opts: ["Data", "Insert", "View", "Developer"], ans: 0 },
+      { id: 13, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "What does sorting in 'ascending' order do?", opts: ["Arranges text from A to Z and numbers from smallest to largest", "Arranges text from Z to A and numbers from largest to smallest", "Groups all blank cells at the top of the column", "Converts text strings into Boolean values"], ans: 0 },
+      { id: 14, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "In the 'Stationery shop' exercise, which function is used in cell B11 to display the price of the item selected in cell B9?", opts: ["=VLOOKUP", "=SUM", "=IF", "=REPT"], ans: 0 },
+      { id: 15, sec: "1", topic: "1. Drop-down & VLOOKUP", q: "In the 'Cars' exercise, how is the purchase price in column G calculated?", opts: ["Adding together the list price and the cost of the fuel tax", "Multiplying the list price by the fuel economy tax rate", "Subtracting the fuel tax from the list price", "Dividing the list price by the economy rating"], ans: 0 },
+
+      // Section 2: Check boxes (16-26)
+      { id: 16, sec: "2", topic: "2. Check boxes", q: "How does a check box differ from a drop-down list in terms of user selection?", opts: ["A check box allows selecting one or more items, whereas a drop-down list limits selection to one item", "A drop-down list allows multiple selections, whereas a check box allows only one", "Check boxes can only store numbers, while drop-down lists store text", "Drop-down lists require the Developer tab, while check boxes do not"], ans: 0 },
+      { id: 17, sec: "2", topic: "2. Check boxes", q: "What category of spreadsheet object does a check box belong to?", opts: ["Form control", "Data Validation", "Conditional Formatting", "Logical operator"], ans: 0 },
+      { id: 18, sec: "2", topic: "2. Check boxes", q: "Which tab must be visible in Microsoft Excel to insert a check box?", opts: ["Developer", "Data", "Review", "Page Layout"], ans: 0 },
+      { id: 19, sec: "2", topic: "2. Check boxes", q: "How do you link a check box to a specific cell in Microsoft Excel?", opts: ["Right-click the check box, select 'Format Control', and enter the cell link", "Double-click the check box and type the cell reference", "Use the VLOOKUP function inside the check box", "Drag the check box directly on top of the target cell"], ans: 0 },
+      { id: 20, sec: "2", topic: "2. Check boxes", q: "What value does a linked cell return when its check box is ticked?", opts: ["TRUE", "YES", "1", "TICKED"], ans: 0 },
+      { id: 21, sec: "2", topic: "2. Check boxes", q: "What value does a linked cell return when its check box is NOT selected?", opts: ["FALSE", "NO", "0", "EMPTY"], ans: 0 },
+      { id: 22, sec: "2", topic: "2. Check boxes", q: "What type of values are <code>TRUE</code> and <code>FALSE</code>?", opts: ["Boolean values", "String values", "Currency values", "Integer values"], ans: 0 },
+      { id: 23, sec: "2", topic: "2. Check boxes", q: "What does <code>=IF(D1=TRUE, \"Has been to France\", \"Has not been to France\")</code> output if cell D1 is <code>FALSE</code>?", opts: ["Has not been to France", "TRUE", "Has been to France", "Error"], ans: 0 },
+      { id: 24, sec: "2", topic: "2. Check boxes", q: "In the 'Pizza orders' spreadsheet, which function is used in column E to display a topping's price only if its check box is ticked?", opts: ["=IF", "=VLOOKUP", "=REPT", "=AND"], ans: 0 },
+      { id: 25, sec: "2", topic: "2. Check boxes", q: "In the 'Pizza orders' spreadsheet, which function is used in cell E19 to calculate the total 'Cost of toppings'?", opts: ["=SUM", "=IF", "=VLOOKUP", "=COUNT"], ans: 0 },
+      { id: 26, sec: "2", topic: "2. Check boxes", q: "In the 'Pizza orders' spreadsheet example, why is £0.85 NOT shown in cell E11 next to Pineapple?", opts: ["The check box for Pineapple is unticked, so cell M11 is FALSE", "Pineapple is out of stock", "Cell J11 is not formatted as currency", "The VLOOKUP range is incorrect"], ans: 0 },
+
+      // Section 3: Macros (27-41)
+      { id: 27, sec: "3", topic: "3. Macros & VBA", q: "What is a macro in a spreadsheet?", opts: ["A small program that records mouse clicks and keystrokes to automate routine tasks", "A type of chart used for financial budgets", "A validation rule that blocks text entries", "A formula that links two different workbooks together"], ans: 0 },
+      { id: 28, sec: "3", topic: "3. Macros & VBA", q: "In what programming language are macros saved and edited in Microsoft Excel?", opts: ["Visual Basic (VBA)", "Python", "JavaScript", "C++"], ans: 0 },
+      { id: 29, sec: "3", topic: "3. Macros & VBA", q: "What must you do to your spreadsheet file before recording a macro?", opts: ["Resave the spreadsheet as a macro-enabled spreadsheet", "Protect all worksheets with a password", "Delete all existing formulas", "Convert all tables into plain text"], ans: 0 },
+      { id: 30, sec: "3", topic: "3. Macros & VBA", q: "Where do you go to start recording a macro in Excel?", opts: ["Developer > Record Macro", "Insert > Macros > Start", "Data > Automate > Record", "View > Macros > Edit"], ans: 0 },
+      { id: 31, sec: "3", topic: "3. Macros & VBA", q: "When does Excel actually begin recording your key presses and mouse clicks?", opts: ["As soon as you click 'OK' after naming the macro", "As soon as you click the 'Developer' tab", "After you insert a form control button", "Only after you save and close the file"], ans: 0 },
+      { id: 32, sec: "3", topic: "3. Macros & VBA", q: "What does the Visual Basic command <code>Selection.ClearContents</code> do?", opts: ["Removes the data/values inside the selected cell without deleting the cell itself", "Deletes the entire worksheet", "Changes the font color to white", "Unlinks all check boxes"], ans: 0 },
+      { id: 33, sec: "3", topic: "3. Macros & VBA", q: "How is a recorded macro commonly run by an end user on a spreadsheet?", opts: ["By clicking a form control button assigned to that macro", "By typing =MACRO() into a cell", "By sorting column A", "By pressing the Escape key"], ans: 0 },
+      { id: 34, sec: "3", topic: "3. Macros & VBA", q: "How do you assign a macro to a button after inserting the button from the 'Form Control' menu?", opts: ["Right-click on the button and select the required macro", "Left-click the button twice", "Drag the macro code onto the button", "Use Data Validation on the button"], ans: 0 },
+      { id: 35, sec: "3", topic: "3. Macros & VBA", q: "How can you view and edit the code of an existing macro in Excel?", opts: ["Click 'View Macros' and select 'Edit'", "Right-click the cell and choose 'Format Cells'", "Open the 'Data Validation' menu", "Press Ctrl+Z"], ans: 0 },
+      { id: 36, sec: "3", topic: "3. Macros & VBA", q: "What does the Visual Basic code <code>Range(\"A1\").Font.Color = vbGreen</code> do?", opts: ["Changes the text color of cell A1 to green", "Changes the background fill of cell A1 to green", "Changes the border color of cell A1 to green", "Changes the font name to \"Green\""], ans: 0 },
+      { id: 37, sec: "3", topic: "3. Macros & VBA", q: "Which Visual Basic property is used to change the background color of a cell?", opts: [".Interior.Color", ".Font.Color", ".Border.Color", ".Background.Color"], ans: 0 },
+      { id: 38, sec: "3", topic: "3. Macros & VBA", q: "What does the Visual Basic code <code>Range(\"A1\").Font.Name = \"Courier\"</code> do?", opts: ["Changes the font style of cell A1 to Courier", "Types the word \"Courier\" into cell A1", "Renames the worksheet to \"Courier\"", "Sets the text color to Courier"], ans: 0 },
+      { id: 39, sec: "3", topic: "3. Macros & VBA", q: "Which Visual Basic line of code sets the text in cell A1 to bold?", opts: ["Range(\"A1\").Font.Bold = True", "Range(\"A1\").Font.Bold = \"Yes\"", "Range(\"A1\").Bold = 1", "Range(\"A1\").Text.Bold = vbBold"], ans: 0 },
+      { id: 40, sec: "3", topic: "3. Macros & VBA", q: "Which of the following is a valid Visual Basic color constant listed in the textbook?", opts: ["vbMagenta", "vbOrange", "vbPurple", "vbPink"], ans: 0 },
+      { id: 41, sec: "3", topic: "3. Macros & VBA", q: "What does <code>Range(\"A1\").Font.Size = 16</code> do?", opts: ["Changes the font size in cell A1 to 16 point", "Limits cell A1 to 16 characters", "Widens column A to 16 pixels", "Repeats the value in A1 16 times"], ans: 0 },
+
+      // Section 4: Logical operators and the REPT function (42-53)
+      { id: 42, sec: "4", topic: "4. Logical Operators & REPT", q: "Which logical operator is used inside an IF function when ALL conditions must be met to return the true result?", opts: ["AND", "OR", "NOT", "REPT"], ans: 0 },
+      { id: 43, sec: "4", topic: "4. Logical Operators & REPT", q: "Which logical operator is used inside an IF function when AT LEAST ONE condition must be met to return the true result?", opts: ["OR", "AND", "IF", "VLOOKUP"], ans: 0 },
+      { id: 44, sec: "4", topic: "4. Logical Operators & REPT", q: "In the formula <code>=IF(AND(B2>60, C2>60), \"Pass\", \"Fail\")</code>, what is the result if B2 is 49 and C2 is 61?", opts: ["Fail", "Pass", "TRUE", "61"], ans: 0 },
+      { id: 45, sec: "4", topic: "4. Logical Operators & REPT", q: "In the formula <code>=IF(OR(B2>60, C2>60), \"Pass\", \"Fail\")</code>, what is the result if B2 is 49 and C2 is 61?", opts: ["Pass", "Fail", "FALSE", "Error"], ans: 0 },
+      { id: 46, sec: "4", topic: "4. Logical Operators & REPT", q: "In 'Competition 1', students qualify if they scored more than 75 in BOTH Round 1 (B9) and Round 2 (C9). Which formula is correct for cell D9?", opts: ["=IF(AND(B9>75, C9>75), \"Yes\", \"No\")", "=IF(OR(B9>75, C9>75), \"Yes\", \"No\")", "=IF(AND(B9>=75, C9>=75), \"Yes\", \"No\")", "=VLOOKUP(75, B9:C13, 2)"], ans: 0 },
+      { id: 47, sec: "4", topic: "4. Logical Operators & REPT", q: "Based on 'Competition 1' (qualifying requires >75 in BOTH rounds), which student qualifies?", opts: ["Devanshi (Round 1: 82, Round 2: 77)", "Adam (Round 1: 71, Round 2: 74)", "Bhuvan (Round 1: 63, Round 2: 76)", "Chloe (Round 1: 73, Round 2: 75)"], ans: 0 },
+      { id: 48, sec: "4", topic: "4. Logical Operators & REPT", q: "In 'Competition 2', students qualify if they scored more than 75 in AT LEAST ONE round. Which student qualifies here who did NOT qualify in Competition 1?", opts: ["Bhuvan (63, 76)", "Adam (71, 74)", "Chloe (73, 75)", "None of them"], ans: 0 },
+      { id: 49, sec: "4", topic: "4. Logical Operators & REPT", q: "What is the purpose of the REPT function?", opts: ["To repeat a string of characters a given number of times", "To replace a word in a cell with another word", "To round a decimal number to the nearest integer", "To return the remainder after division"], ans: 0 },
+      { id: 50, sec: "4", topic: "4. Logical Operators & REPT", q: "What is the correct syntax structure for the REPT function?", opts: ["=REPT(text, number of times)", "=REPT(number of times, text)", "=REPT(range, criteria)", "=REPT(text)"], ans: 0 },
+      { id: 51, sec: "4", topic: "4. Logical Operators & REPT", q: "If cell A9 contains <code>:-)</code> and cell B9 contains <code>5</code>, what does <code>=REPT(A9, B9)</code> display?", opts: [":-):-):-):-):-)", ":-)5", "555", "A9B9"], ans: 0 },
+      { id: 52, sec: "4", topic: "4. Logical Operators & REPT", q: "Can the REPT function be used without cell references (e.g., <code>=REPT(\":-)\", 3)</code>)?", opts: ["Yes, by typing the text in quotation marks and typing the number directly", "No, it requires both arguments to be cell references", "Only if the Developer tab is enabled", "Only inside a macro"], ans: 0 },
+      { id: 53, sec: "4", topic: "4. Logical Operators & REPT", q: "In the 'Homework' spreadsheet, students get a detention if Maths (E10), English (C10), and Science (G10) are ALL late ('L'). Which formula checks this for Adam?", opts: ["=IF(AND(C10=\"L\", E10=\"L\", G10=\"L\"), \"Yes\", \"No\")", "=IF(OR(C10=\"L\", E10=\"L\", G10=\"L\"), \"Yes\", \"No\")", "=REPT(\"L\", 3)", "=VLOOKUP(\"L\", C10:G10, 3)"], ans: 0 },
+
+      // Section 5 & 6: Quiz project (54-60)
+      { id: 54, sec: "5", topic: "5 & 6. Quiz Project", q: "In the self-marking quiz project, how many questions use drop-down lists and how many use check boxes?", opts: ["4 drop-down lists and 1 check box", "3 drop-down lists and 2 check boxes", "5 drop-down lists and 0 check boxes", "1 drop-down list and 4 check boxes"], ans: 0 },
+      { id: 55, sec: "5", topic: "5 & 6. Quiz Project", q: "In the quiz project, how are the lookup tables for questions 1–4 ordered?", opts: ["In alphabetical or numerical order", "In descending order", "By feedback length", "Randomly"], ans: 0 },
+      { id: 56, sec: "5", topic: "5 & 6. Quiz Project", q: "Which function is used in questions 1–4 of the quiz to display bespoke feedback when an answer is selected from the drop-down list?", opts: ["=VLOOKUP", "=REPT", "=SUM", "=OR"], ans: 0 },
+      { id: 57, sec: "5", topic: "5 & 6. Quiz Project", q: "In Question 5 of the quiz (check boxes), how many of the five check boxes must be ticked for the answer to be marked \"Correct!\"?", opts: ["Three specific boxes (and the other two must be unticked)", "At least one", "Any three", "All five"], ans: 0 },
+      { id: 58, sec: "5", topic: "5 & 6. Quiz Project", q: "Why is the <code>AND</code> operator required in the <code>IF</code> function for Question 5 of the quiz?", opts: ["To check the status of all five linked cells so that ONLY the correct three boxes are TRUE and the other two are FALSE", "To add up the total score of all five questions", "To repeat an asterisk (*) for every correct answer", "To sort the cheese names alphabetically"], ans: 0 },
+      { id: 59, sec: "5", topic: "5 & 6. Quiz Project", q: "In Part three (step 11) of the quiz project, how is the final score displayed visually (e.g., <code>***</code> for 3 marks)?", opts: ["Using the REPT function to repeat \"*\" once per mark", "Using a VLOOKUP table of stars", "Using Conditional Formatting icons", "Using a macro to type asterisks"], ans: 0 },
+      { id: 60, sec: "5", topic: "5 & 6. Quiz Project", q: "In Parts four and five of the quiz project, how do the 'Reset' and 'Mark quiz' macros hide and reveal the score and feedback?", opts: ["'Reset' changes the text color to white (hiding it), and 'Mark quiz' changes the feedback text to blue and the score text to green", "'Reset' deletes the formulas, and 'Mark quiz' rewrites them", "'Reset' hides the entire column, and 'Mark quiz' unhides it", "'Reset' sets the font size to 1, and 'Mark quiz' sets it to 16"], ans: 0 }
+    ];
+
+    // App State
+    let questions = [];
+    let viewMode = 'list';      // 'list' | 'single'
+    let evalMode = 'instant';   // 'instant' | 'exam'
+    let examSubmitted = false;
+    let currentSection = 'ALL';
+    let singleIndex = 0;
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Initialize Questions with Initial Option Shuffle so 'A' isn't always right
+    function initQuestions() {
+      questions = RAW_QUESTIONS.map(item => {
+        const mappedOpts = item.opts.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.ans
+        }));
+        return {
+          ...item,
+          options: shuffleArray(mappedOpts),
+          selectedOptionIndex: null
+        };
+      });
+    }
+
+    // Swap Questions Order
+    function swapAllQuestions() {
+      questions = shuffleArray(questions);
+      singleIndex = 0;
+      render();
+    }
+
+    // Swap Options Inside Every Question (Preserving User Selection)
+    function swapAllOptions() {
+      questions.forEach(q => {
+        const selectedObj = q.selectedOptionIndex !== null ? q.options[q.selectedOptionIndex] : null;
+        q.options = shuffleArray(q.options);
+        if (selectedObj) {
+          q.selectedOptionIndex = q.options.indexOf(selectedObj);
+        }
+      });
+      render();
+    }
+
+    // Swap Both Questions & Options
+    function swapBoth() {
+      swapAllOptions();
+      swapAllQuestions();
+    }
+
+    // Swap Options for a Single Question Card
+    function swapSingleQuestionOptions(qId) {
+      const q = questions.find(item => item.id === qId);
+      if (!q) return;
+      const selectedObj = q.selectedOptionIndex !== null ? q.options[q.selectedOptionIndex] : null;
+      q.options = shuffleArray(q.options);
+      if (selectedObj) {
+        q.selectedOptionIndex = q.options.indexOf(selectedObj);
+      }
+      render();
+    }
+
+    // Swap Position of a Question with Another Random Question
+    function swapQuestionPosition(qId) {
+      const visible = getFilteredQuestions();
+      if (visible.length < 2) return;
+      const idxInFull = questions.findIndex(item => item.id === qId);
+      let targetQ = visible[Math.floor(Math.random() * visible.length)];
+      while (targetQ.id === qId) {
+        targetQ = visible[Math.floor(Math.random() * visible.length)];
+      }
+      const targetIdxInFull = questions.findIndex(item => item.id === targetQ.id);
+      [questions[idxInFull], questions[targetIdxInFull]] = [questions[targetIdxInFull], questions[idxInFull]];
+      render();
+    }
+
+    function getFilteredQuestions() {
+      if (currentSection === 'ALL') return questions;
+      return questions.filter(q => q.sec === currentSection);
+    }
+
+    function selectOption(qId, optIdx) {
+      if (evalMode === 'exam' && examSubmitted) return;
+      const q = questions.find(item => item.id === qId);
+      if (!q) return;
+      if (evalMode === 'instant' && q.selectedOptionIndex !== null) return;
+
+      q.selectedOptionIndex = optIdx;
+      updateStats();
+      render();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      singleIndex = 0;
+      document.getElementById('mode-list').classList.toggle('active', mode === 'list');
+      document.getElementById('mode-single').classList.toggle('active', mode === 'single');
+      render();
+    }
+
+    function setEvalMode(mode) {
+      evalMode = mode;
+      examSubmitted = false;
+      document.getElementById('eval-instant').classList.toggle('active', mode === 'instant');
+      document.getElementById('eval-exam').classList.toggle('active', mode === 'exam');
+      document.getElementById('btn-submit-exam').style.display = mode === 'exam' ? 'inline-flex' : 'none';
+      document.getElementById('results-banner').classList.remove('show');
+      resetQuiz();
+    }
+
+    function submitExam() {
+      examSubmitted = true;
+      updateStats();
+      render();
+      const visible = getFilteredQuestions();
+      const correctCount = visible.filter(q => q.selectedOptionIndex !== null && q.options[q.selectedOptionIndex].isCorrect).length;
+      const pct = Math.round((correctCount / visible.length) * 100);
+
+      document.getElementById('final-score-text').textContent = `Exam Score: ${correctCount} / ${visible.length} (${pct}%)`;
+      document.getElementById('final-feedback-text').textContent =
+        pct >= 80 ? "Spot on! Excellent mastery of Advanced Spreadsheets." :
+        pct >= 60 ? "Good effort! Review the highlighted corrections below." :
+        "Keep practicing! Use the Swap buttons to drill the topics again.";
+      document.getElementById('results-banner').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      examSubmitted = false;
+      singleIndex = 0;
+      document.getElementById('results-banner').classList.remove('show');
+      initQuestions();
+      updateStats();
+      render();
+    }
+
+    function navigateSingle(dir) {
+      const visible = getFilteredQuestions();
+      singleIndex = Math.max(0, Math.min(visible.length - 1, singleIndex + dir));
+      render();
+    }
+
+    function updateStats() {
+      const visible = getFilteredQuestions();
+      const answered = visible.filter(q => q.selectedOptionIndex !== null).length;
+      const correct = visible.filter(q => q.selectedOptionIndex !== null && q.options[q.selectedOptionIndex].isCorrect).length;
+
+      document.getElementById('stat-answered').textContent = `Answered: ${answered} / ${visible.length}`;
+      if (evalMode === 'exam' && !examSubmitted) {
+        document.getElementById('stat-score').textContent = `Score: Hidden (Exam Mode)`;
+      } else {
+        document.getElementById('stat-score').textContent = `Score: ${correct}`;
+      }
+    }
+
+    function render() {
+      const container = document.getElementById('quiz-container');
+      const singleNav = document.getElementById('single-nav');
+      const visible = getFilteredQuestions();
+      updateStats();
+
+      if (visible.length === 0) {
+        container.innerHTML = `<div class="card">No questions found for this section.</div>`;
+        return;
+      }
+
+      let toRender = visible;
+      if (viewMode === 'single') {
+        if (singleIndex >= visible.length) singleIndex = visible.length - 1;
+        toRender = [visible[singleIndex]];
+        singleNav.style.display = 'flex';
+        document.getElementById('single-counter').textContent = `Question ${singleIndex + 1} of ${visible.length}`;
+        document.getElementById('prev-btn').disabled = singleIndex === 0;
+        document.getElementById('next-btn').disabled = singleIndex === visible.length - 1;
+      } else {
+        singleNav.style.display = 'none';
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = toRender.map((q, idx) => {
+        const displayNum = viewMode === 'single' ? singleIndex + 1 : idx + 1;
+        const showResult = (evalMode === 'instant' && q.selectedOptionIndex !== null) || (evalMode === 'exam' && examSubmitted);
+        const isUserCorrect = q.selectedOptionIndex !== null && q.options[q.selectedOptionIndex].isCorrect;
+        const correctLetter = letters[q.options.findIndex(o => o.isCorrect)];
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let cls = 'option-btn';
+          if (showResult) {
+            if (opt.isCorrect) cls += ' correct';
+            else if (q.selectedOptionIndex === oIdx) cls += ' wrong';
+          } else if (q.selectedOptionIndex === oIdx) {
+            cls += ' selected';
+          }
+
+          return `
+            <button class="${cls}" onclick="selectOption(${q.id}, ${oIdx})" ${showResult ? 'disabled' : ''}>
+              <span class="option-letter">${letters[oIdx]}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (showResult) {
+          if (q.selectedOptionIndex === null) {
+            feedbackHtml = `<div class="feedback wrong show">Not answered. Correct answer: <strong>${correctLetter}</strong></div>`;
+          } else if (isUserCorrect) {
+            feedbackHtml = `<div class="feedback correct show">✔ Correct! (${correctLetter})</div>`;
+          } else {
+            feedbackHtml = `<div class="feedback wrong show">✘ Incorrect. The correct answer is <strong>${correctLetter}</strong>.</div>`;
+          }
+        }
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div class="q-meta">
+                <span class="q-num">Q${displayNum} <small style="opacity:0.7;">(#${q.id})</small></span>
+                <span class="q-topic">${q.topic}</span>
+              </div>
+              <div class="swap-actions">
+                <button class="btn-mini" onclick="swapQuestionPosition(${q.id})" title="Swap this question's position">⇄ Swap Q</button>
+                <button class="btn-mini" onclick="swapSingleQuestionOptions(${q.id})" title="Shuffle A/B/C/D for this question">🔀 Swap Opts</button>
+              </div>
+            </div>
+            <div class="q-text">${q.q}</div>
+            <div class="options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('section-filter').addEventListener('change', (e) => {
+      currentSection = e.target.value;
+      singleIndex = 0;
+      render();
+    });
+
+    // Boot
+    initQuestions();
+    render();
+  </script>
+</body>
+</html>
